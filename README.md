@@ -3,6 +3,16 @@
 Sistema para a secretária registrar **retirada, devolução e entrada** de produtos de cabelo,
 saber **quem pegou/devolveu e a que horas**, e imprimir relatórios e a lista do armário.
 
+## Telas
+
+### Login
+
+![Tela de login](docs/tela-login.png)
+
+### Início
+
+![Tela inicial com as ações de retirar, devolver e dar entrada](docs/tela-inicio.png)
+
 ## Como rodar
 1. Instale o Node.js 18+ (https://nodejs.org).
 2. Na pasta do projeto:
