@@ -1,0 +1,12 @@
+<section class="cartao estreito">
+  <h1>Trocar senha</h1>
+  <form method="post" action="/senha" class="formulario">
+    <label for="atual">Senha atual</label>
+    <input id="atual" name="atual" type="password" class="campo" required>
+    <label for="nova">Nova senha <small>(6 letras ou mais)</small></label>
+    <input id="nova" name="nova" type="password" class="campo" minlength="6" required>
+    <label for="confirmar">Repita a nova senha</label>
+    <input id="confirmar" name="confirmar" type="password" class="campo" minlength="6" required>
+    <button class="botao botao-principal botao-grande">Salvar nova senha</button>
+  </form>
+</section>

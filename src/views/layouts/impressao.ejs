@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="pagina-impressao">
+  <div class="barra-impressao nao-imprimir">
+    <button type="button" class="botao botao-principal" data-imprimir>Imprimir agora</button>
+    <button type="button" class="botao botao-suave" data-voltar>Voltar</button>
+  </div>
+  <%- body %>
+  <script src="/js/app.js"></script>
+</body>
+</html>

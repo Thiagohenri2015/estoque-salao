@@ -1,0 +1,25 @@
+<section class="cartao estreito">
+  <h1><%= titulo %></h1>
+  <form method="post" action="<%= editando ? '/produtos/' + produto.id : '/produtos' %>" class="formulario">
+    <label for="nome">Nome do produto</label>
+    <input id="nome" name="nome" class="campo" value="<%= produto.nome %>" placeholder="Ex.: Shampoo Hidratação" required autofocus>
+
+    <label for="marca">Marca <small>(opcional)</small></label>
+    <input id="marca" name="marca" class="campo" value="<%= produto.marca %>">
+
+    <% if (!editando) { %>
+      <label for="quantidade">Quantas unidades tem agora?</label>
+      <%- include('../partials/quantidade', { nome: 'quantidade', valor: produto.quantidade, minimo: 0 }) %>
+    <% } else { %>
+      <p class="dica">Para mudar a quantidade, use a tela <a href="/movimentacoes">Entrada e saída</a>. Assim o histórico fica certinho.</p>
+    <% } %>
+
+    <label for="estoque_minimo">Avisar quando restarem</label>
+    <%- include('../partials/quantidade', { nome: 'estoque_minimo', valor: produto.estoque_minimo, minimo: 0 }) %>
+
+    <div class="linha-botoes">
+      <button class="botao botao-principal botao-grande">Salvar</button>
+      <a class="botao botao-suave botao-grande" href="/produtos">Cancelar</a>
+    </div>
+  </form>
+</section>

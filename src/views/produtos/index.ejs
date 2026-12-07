@@ -1,0 +1,32 @@
+<div class="cabecalho-secao">
+  <h1>Produtos do armário</h1>
+  <a class="botao botao-principal" href="/produtos/novo">Cadastrar produto</a>
+</div>
+
+<section class="cartao">
+  <% if (!produtos.length) { %>
+    <p class="vazio">Ainda não há produtos. Clique em “Cadastrar produto” para começar.</p>
+  <% } else { %>
+  <div class="rolagem">
+    <table class="tabela">
+      <thead><tr><th>Produto</th><th>Marca</th><th>No armário</th><th>Avisar quando restar</th><th>Ações</th></tr></thead>
+      <tbody>
+        <% produtos.forEach(p => { %>
+          <tr>
+            <td><strong><%= p.nome %></strong></td>
+            <td><%= p.marca || '—' %></td>
+            <td class="num"><span class="selo <%= p.quantidade === 0 ? 'selo-zero' : (p.quantidade <= p.estoque_minimo ? 'selo-pouco' : 'selo-ok') %>"><%= p.quantidade %></span></td>
+            <td class="num"><%= p.estoque_minimo %></td>
+            <td class="acoes">
+              <a class="botao botao-suave botao-pequeno" href="/produtos/<%= p.id %>/editar">Editar</a>
+              <form method="post" action="/produtos/<%= p.id %>/remover" data-confirmar="Remover “<%= p.nome %>” da lista?">
+                <button class="botao botao-perigo botao-pequeno">Remover</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>

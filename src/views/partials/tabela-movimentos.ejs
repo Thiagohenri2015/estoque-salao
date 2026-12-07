@@ -1,0 +1,23 @@
+<% if (!registros.length) { %>
+  <p class="vazio">Nenhum registro encontrado.</p>
+<% } else { %>
+<div class="rolagem">
+  <table class="tabela">
+    <thead>
+      <tr><th>Data e hora</th><th>O que foi feito</th><th>Produto</th><th>Qtd.</th><th>Pessoa</th><th>Registrado por</th></tr>
+    </thead>
+    <tbody>
+      <% registros.forEach(r => { %>
+        <tr>
+          <td><%= dataHora(r.criado_em) %></td>
+          <td><span class="selo selo-<%= r.tipo %>"><%= rotuloTipo[r.tipo] %></span></td>
+          <td><%= r.produto %><% if (r.observacao) { %><small class="obs"><%= r.observacao %></small><% } %></td>
+          <td class="num"><%= r.quantidade %></td>
+          <td><%= r.profissional %></td>
+          <td><%= r.operador %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>

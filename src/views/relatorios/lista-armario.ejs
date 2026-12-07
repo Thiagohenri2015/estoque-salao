@@ -1,0 +1,13 @@
+<section class="folha">
+  <h1>Produtos do armário</h1>
+  <p class="subtitulo">Lista conferida em <%= dataBR(hoje) %></p>
+  <table class="tabela tabela-armario">
+    <thead><tr><th>Produto</th><th>Marca</th><th>Qtd.</th></tr></thead>
+    <tbody>
+      <% produtos.forEach(p => { %>
+        <tr><td><%= p.nome %></td><td><%= p.marca %></td><td class="num"><%= p.quantidade %></td></tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% if (!produtos.length) { %><p class="vazio">Nenhum produto cadastrado.</p><% } %>
+</section>

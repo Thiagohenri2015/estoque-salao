@@ -1,0 +1,43 @@
+<div class="cabecalho-secao">
+  <h1>Relatórios</h1>
+  <a class="botao botao-suave" href="/relatorios/lista-armario" target="_blank" rel="noopener">Imprimir lista do armário</a>
+</div>
+
+<section class="cartao">
+  <h2>Filtrar registros</h2>
+  <form method="get" action="/relatorios" class="filtros">
+    <div><label for="de">De</label><input id="de" type="date" name="de" class="campo" value="<%= filtros.de %>"></div>
+    <div><label for="ate">Até</label><input id="ate" type="date" name="ate" class="campo" value="<%= filtros.ate %>"></div>
+    <div>
+      <label for="tipo">O que foi feito</label>
+      <select id="tipo" name="tipo" class="campo">
+        <option value="">Tudo</option>
+        <% Object.keys(rotuloTipo).forEach(k => { %><option value="<%= k %>" <%= filtros.tipo === k ? 'selected' : '' %>><%= rotuloTipo[k] %></option><% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="produto_id">Produto</label>
+      <select id="produto_id" name="produto_id" class="campo">
+        <option value="">Todos</option>
+        <% produtos.forEach(p => { %><option value="<%= p.id %>" <%= String(filtros.produto_id) === String(p.id) ? 'selected' : '' %>><%= p.nome %></option><% }) %>
+      </select>
+    </div>
+    <div><label for="profissional">Pessoa</label><input id="profissional" name="profissional" class="campo" value="<%= filtros.profissional %>" placeholder="Nome"></div>
+    <div class="linha-botoes">
+      <button class="botao botao-principal">Mostrar</button>
+      <a class="botao botao-suave" href="/relatorios">Limpar</a>
+      <a class="botao botao-suave" href="/relatorios?de=<%= hojeBR() %>&ate=<%= hojeBR() %>">Só hoje</a>
+    </div>
+  </form>
+</section>
+
+<section class="cartao">
+  <div class="cabecalho-secao">
+    <h2><%= registros.length %> registro(s)</h2>
+    <div class="linha-botoes">
+      <a class="botao botao-principal" href="/relatorios/imprimir?<%= queryString %>" target="_blank" rel="noopener">Imprimir relatório</a>
+      <a class="botao botao-suave" href="/relatorios/csv?<%= queryString %>">Baixar planilha</a>
+    </div>
+  </div>
+  <%- include('../partials/tabela-movimentos', { registros }) %>
+</section>

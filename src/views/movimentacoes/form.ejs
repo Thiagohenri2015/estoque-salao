@@ -1,0 +1,47 @@
+<h1>Entrada e saída</h1>
+
+<section class="cartao">
+  <form method="post" action="/movimentacoes" class="formulario">
+    <fieldset class="passo">
+      <legend>1. O que aconteceu?</legend>
+      <div class="opcoes">
+        <label class="opcao opcao-saida"><input type="radio" name="tipo" value="saida" <%= tipoInicial === 'saida' ? 'checked' : '' %>><span>Retirou</span></label>
+        <label class="opcao opcao-devolucao"><input type="radio" name="tipo" value="devolucao" <%= tipoInicial === 'devolucao' ? 'checked' : '' %>><span>Devolveu</span></label>
+        <label class="opcao opcao-entrada"><input type="radio" name="tipo" value="entrada" <%= tipoInicial === 'entrada' ? 'checked' : '' %>><span>Chegou novo</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend>2. Qual produto?</legend>
+      <select name="produto_id" class="campo" required>
+        <option value="">Escolha o produto…</option>
+        <% produtos.forEach(p => { %>
+          <option value="<%= p.id %>" <%= String(p.id) === String(produtoInicial) ? 'selected' : '' %>><%= p.nome %><%= p.marca ? ' — ' + p.marca : '' %> (tem <%= p.quantidade %>)</option>
+        <% }) %>
+      </select>
+      <% if (!produtos.length) { %><p class="dica">Cadastre um produto primeiro, na tela <a href="/produtos/novo">Produtos</a>.</p><% } %>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend>3. Quantas unidades?</legend>
+      <%- include('../partials/quantidade', { nome: 'quantidade', valor: 1, minimo: 1 }) %>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend id="legenda-pessoa">4. Quem retirou?</legend>
+      <input name="profissional" class="campo" list="pessoas" placeholder="Escreva o nome" autocomplete="off" required>
+      <datalist id="pessoas">
+        <% profissionais.forEach(n => { %><option value="<%= n %>"><% }) %>
+      </datalist>
+      <label for="observacao" class="rotulo-leve">Alguma observação? <small>(opcional)</small></label>
+      <input id="observacao" name="observacao" class="campo" maxlength="200">
+    </fieldset>
+
+    <button class="botao botao-principal botao-grande">Registrar</button>
+  </form>
+</section>
+
+<section class="cartao">
+  <h2>Últimos registros</h2>
+  <%- include('../partials/tabela-movimentos', { registros: recentes }) %>
+</section>

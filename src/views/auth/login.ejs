@@ -1,0 +1,17 @@
+<section class="login">
+  <div class="login-cartao">
+    <h1>Armário de Produtos</h1>
+    <p class="subtitulo">Entre para registrar retiradas e devoluções.</p>
+    <%- include('../partials/flash') %>
+    <form method="post" action="/login" class="formulario">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" class="campo" autocomplete="username" autofocus required>
+      <label for="senha">Senha</label>
+      <div class="campo-senha">
+        <input id="senha" name="senha" type="password" class="campo" autocomplete="current-password" required>
+        <button type="button" class="botao botao-suave botao-pequeno" data-mostrar-senha="senha">Mostrar</button>
+      </div>
+      <button class="botao botao-principal botao-grande">Entrar</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<header class="topo nao-imprimir">
+  <a class="marca" href="/">Armário de Produtos</a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="/" class="<%= rotaAtual === '/' ? 'ativo' : '' %>">Início</a>
+    <a href="/movimentacoes" class="<%= rotaAtual.startsWith('/movimentacoes') ? 'ativo' : '' %>">Entrada e saída</a>
+    <a href="/produtos" class="<%= rotaAtual.startsWith('/produtos') ? 'ativo' : '' %>">Produtos</a>
+    <a href="/relatorios" class="<%= rotaAtual.startsWith('/relatorios') ? 'ativo' : '' %>">Relatórios</a>
+  </nav>
+  <div class="usuaria">
+    <span>Olá, <strong><%= operador.nome %></strong></span>
+    <a href="/senha" class="link-discreto">Trocar senha</a>
+    <form method="post" action="/sair"><button class="botao botao-suave botao-pequeno">Sair</button></form>
+  </div>
+</header>

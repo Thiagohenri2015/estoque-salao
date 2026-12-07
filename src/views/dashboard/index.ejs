@@ -1,0 +1,44 @@
+<h1>Bem-vinda, <%= operador.nome %>!</h1>
+<p class="subtitulo">O que você quer fazer agora?</p>
+
+<section class="atalhos">
+  <a class="atalho atalho-saida" href="/movimentacoes?tipo=saida"><strong>Retirar produto</strong><span>Alguém pegou um produto</span></a>
+  <a class="atalho atalho-devolucao" href="/movimentacoes?tipo=devolucao"><strong>Devolver produto</strong><span>Alguém trouxe de volta</span></a>
+  <a class="atalho atalho-entrada" href="/movimentacoes?tipo=entrada"><strong>Chegou produto novo</strong><span>Somar ao estoque</span></a>
+</section>
+
+<section class="grade-2">
+  <div class="cartao">
+    <h2>Quem está com produtos</h2>
+    <% if (!pendencias.length) { %>
+      <p class="vazio">Tudo guardado no armário. Nenhuma pendência!</p>
+    <% } else { %>
+      <ul class="lista">
+        <% pendencias.forEach(p => { %>
+          <li><span><strong><%= p.profissional %></strong> está com <%= p.produto %></span><span class="selo selo-saida"><%= p.com_a_pessoa %> un.</span></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+
+  <div class="cartao">
+    <h2>Acabando no armário</h2>
+    <% if (!baixoEstoque.length) { %>
+      <p class="vazio">Nenhum produto está acabando.</p>
+    <% } else { %>
+      <ul class="lista">
+        <% baixoEstoque.forEach(p => { %>
+          <li><span><%= p.nome %></span><span class="selo <%= p.quantidade === 0 ? 'selo-zero' : 'selo-pouco' %>"><%= p.quantidade === 0 ? 'Acabou' : p.quantidade + ' un.' %></span></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</section>
+
+<section class="cartao">
+  <div class="cabecalho-secao">
+    <h2>Últimos registros</h2>
+    <a class="link-discreto" href="/relatorios">Ver todos</a>
+  </div>
+  <%- include('../partials/tabela-movimentos', { registros: recentes }) %>
+</section>

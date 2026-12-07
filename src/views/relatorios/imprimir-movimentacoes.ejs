@@ -1,0 +1,8 @@
+<section class="folha">
+  <h1>Relatório de movimentações</h1>
+  <p class="subtitulo">
+    <% if (filtros.de || filtros.ate) { %>Período: <%= filtros.de ? dataBR(filtros.de) : 'início' %> a <%= filtros.ate ? dataBR(filtros.ate) : 'hoje' %> ·<% } %>
+    Emitido em <%= dataHora(new Date().toISOString()) %>
+  </p>
+  <%- include('../partials/tabela-movimentos', { registros }) %>
+</section>
